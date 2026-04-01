@@ -23,8 +23,7 @@ public class Patient {
     @Column(name = "immunization_status")
     private String immunizationStatus;
 
-    public Patient() {
-    }
+    public Patient() {}
 
     public Patient(Long id, String name, String email, String dateOfBirth, String immunizationStatus) {
         this.id = id;
