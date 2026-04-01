@@ -29,12 +29,12 @@ public class PatientRegistrationService {
     }
 
     public Optional<Patient> updatePatient(Long id, Patient updatedPatient) {
-        return patientRepository.findById(id).map(existingPatient -> {
-            existingPatient.setName(updatedPatient.getName());
-            existingPatient.setEmail(updatedPatient.getEmail());
-            existingPatient.setDateOfBirth(updatedPatient.getDateOfBirth());
-            existingPatient.setImmunizationStatus(updatedPatient.getImmunizationStatus());
-            return patientRepository.save(existingPatient);
+        return patientRepository.findById(id).map(existing -> {
+            existing.setName(updatedPatient.getName());
+            existing.setEmail(updatedPatient.getEmail());
+            existing.setDateOfBirth(updatedPatient.getDateOfBirth());
+            existing.setImmunizationStatus(updatedPatient.getImmunizationStatus());
+            return patientRepository.save(existing);
         });
     }
 
