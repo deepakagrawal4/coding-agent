@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/cts/domain")
@@ -18,29 +19,28 @@ public class PatientRegistrationController {
         this.patientRegistrationService = patientRegistrationService;
     }
 
-    @GetMapping("/patients")
+    @GetMapping("/patientList")
     public ResponseEntity<List<Patient>> getAllPatients() {
-        return ResponseEntity.ok(patientRegistrationService.getAllPatients());
+        List<Patient> patients = patientRegistrationService.getAllPatients();
+        return ResponseEntity.ok(patients);
     }
 
     @GetMapping("/patients/{id}")
     public ResponseEntity<Patient> getPatientById(@PathVariable Long id) {
-        return patientRegistrationService.getPatientById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+        Optional<Patient> patient = patientRegistrationService.getPatientById(id);
+        return patient.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/patients")
     public ResponseEntity<Patient> createPatient(@RequestBody Patient patient) {
         Patient createdPatient = patientRegistrationService.createPatient(patient);
-        return new ResponseEntity<>(createdPatient, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdPatient);
     }
 
     @PutMapping("/patients/{id}")
-    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
-        return patientRegistrationService.updatePatient(id, patient)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient updatedPatient) {
+        Optional<Patient> updated = patientRegistrationService.updatePatient(id, updatedPatient);
+        return updated.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/patients/{id}")
