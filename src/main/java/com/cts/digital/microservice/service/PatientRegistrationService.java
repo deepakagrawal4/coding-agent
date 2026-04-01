@@ -10,37 +10,37 @@ import java.util.Optional;
 @Service
 public class PatientRegistrationService {
 
-    private final PatientRepository patientRepository;
+    private final PatientRepository repository;
 
-    public PatientRegistrationService(PatientRepository patientRepository) {
-        this.patientRepository = patientRepository;
+    public PatientRegistrationService(PatientRepository repository) {
+        this.repository = repository;
     }
 
     public List<Patient> getAllPatients() {
-        return patientRepository.findAll();
+        return repository.findAll();
     }
 
     public Optional<Patient> getPatientById(Long id) {
-        return patientRepository.findById(id);
+        return repository.findById(id);
     }
 
     public Patient createPatient(Patient patient) {
-        return patientRepository.save(patient);
+        return repository.save(patient);
     }
 
     public Optional<Patient> updatePatient(Long id, Patient updatedPatient) {
-        return patientRepository.findById(id).map(existingPatient -> {
+        return repository.findById(id).map(existingPatient -> {
             existingPatient.setName(updatedPatient.getName());
             existingPatient.setEmail(updatedPatient.getEmail());
             existingPatient.setDateOfBirth(updatedPatient.getDateOfBirth());
             existingPatient.setImmunizationStatus(updatedPatient.getImmunizationStatus());
-            return patientRepository.save(existingPatient);
+            return repository.save(existingPatient);
         });
     }
 
     public boolean deletePatient(Long id) {
-        if (patientRepository.existsById(id)) {
-            patientRepository.deleteById(id);
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
             return true;
         }
         return false;
