@@ -2,11 +2,12 @@ package com.cts.digital.microservice.controller;
 
 import com.cts.digital.microservice.model.Patient;
 import com.cts.digital.microservice.service.PatientRegistrationService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/cts/domain")
@@ -32,13 +33,12 @@ public class PatientRegistrationController {
 
     @PostMapping("/patients")
     public ResponseEntity<Patient> createPatient(@RequestBody Patient patient) {
-        Patient createdPatient = patientRegistrationService.createPatient(patient);
-        return new ResponseEntity<>(createdPatient, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(patientRegistrationService.createPatient(patient));
     }
 
     @PutMapping("/patients/{id}")
-    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
-        return patientRegistrationService.updatePatient(id, patient)
+    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient updatedPatient) {
+        return patientRegistrationService.updatePatient(id, updatedPatient)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -47,7 +47,8 @@ public class PatientRegistrationController {
     public ResponseEntity<Void> deletePatient(@PathVariable Long id) {
         if (patientRegistrationService.deletePatient(id)) {
             return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
     }
 }
