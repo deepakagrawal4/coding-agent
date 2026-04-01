@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/cts/domain")
@@ -20,7 +21,8 @@ public class PatientRegistrationController {
 
     @GetMapping("/patients")
     public ResponseEntity<List<Patient>> getAllPatients() {
-        return ResponseEntity.ok(patientRegistrationService.getAllPatients());
+        List<Patient> patients = patientRegistrationService.getAllPatients();
+        return ResponseEntity.ok(patients);
     }
 
     @GetMapping("/patients/{id}")
@@ -32,13 +34,13 @@ public class PatientRegistrationController {
 
     @PostMapping("/patients")
     public ResponseEntity<Patient> createPatient(@RequestBody Patient patient) {
-        Patient createdPatient = patientRegistrationService.createPatient(patient);
-        return new ResponseEntity<>(createdPatient, HttpStatus.CREATED);
+        Patient savedPatient = patientRegistrationService.createPatient(patient);
+        return new ResponseEntity<>(savedPatient, HttpStatus.CREATED);
     }
 
     @PutMapping("/patients/{id}")
-    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
-        return patientRegistrationService.updatePatient(id, patient)
+    public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient updatedPatient) {
+        return patientRegistrationService.updatePatient(id, updatedPatient)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -47,7 +49,8 @@ public class PatientRegistrationController {
     public ResponseEntity<Void> deletePatient(@PathVariable Long id) {
         if (patientRegistrationService.deletePatient(id)) {
             return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
     }
 }

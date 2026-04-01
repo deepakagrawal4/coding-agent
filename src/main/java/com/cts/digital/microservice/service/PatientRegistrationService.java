@@ -42,7 +42,8 @@ public class PatientRegistrationService {
         if (patientRepository.existsById(id)) {
             patientRepository.deleteById(id);
             return true;
+        } else {
+            return false;
         }
-        return false;
     }
 }
