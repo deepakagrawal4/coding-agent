@@ -21,6 +21,9 @@ public class PatientRegistrationService {
     }
 
     public Optional<Patient> getPatientById(Long id) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return patientRepository.findById(id);
     }
 
@@ -29,6 +32,9 @@ public class PatientRegistrationService {
     }
 
     public Optional<Patient> updatePatient(Long id, Patient updatedPatient) {
+        if (id == null) {
+            return Optional.empty();
+        }
         return patientRepository.findById(id).map(existingPatient -> {
             existingPatient.setName(updatedPatient.getName());
             existingPatient.setEmail(updatedPatient.getEmail());
@@ -39,6 +45,9 @@ public class PatientRegistrationService {
     }
 
     public boolean deletePatient(Long id) {
+        if (id == null) {
+            return false;
+        }
         if (patientRepository.existsById(id)) {
             patientRepository.deleteById(id);
             return true;
